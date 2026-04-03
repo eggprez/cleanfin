@@ -1,0 +1,576 @@
+/*
+ * cleanfin — A flat, minimal Jellyfin theme
+ * https://github.com/eggprez/cleanfin
+ *
+ * Inspired by Apple's design language.
+ * All variables prefixed --cf- to avoid collisions.
+ */
+
+/* ==========================================================================
+   1. CSS Custom Properties
+   ========================================================================== */
+
+:root {
+  /* Accent */
+  --cf-accent: #0A84FF;
+  --cf-accent-hover: #409CFF;
+  --cf-accent-text: #FFFFFF;
+
+  /* Backgrounds */
+  --cf-bg-primary: #000000;
+  --cf-bg-secondary: #1C1C1E;
+  --cf-bg-tertiary: #2C2C2E;
+
+  /* Text */
+  --cf-text-primary: #FFFFFF;
+  --cf-text-secondary: #8E8E93;
+  --cf-text-tertiary: #636366;
+
+  /* Geometry */
+  --cf-radius: 12px;
+  --cf-radius-sm: 8px;
+  --cf-spacing: 16px;
+  --cf-spacing-sm: 8px;
+  --cf-spacing-lg: 24px;
+
+  /* Typography */
+  --cf-font: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   2. Global Resets
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body,
+.skinBody {
+  background: var(--cf-bg-primary) !important;
+  font-family: var(--cf-font) !important;
+  color: var(--cf-text-primary) !important;
+}
+
+.backgroundContainer,
+.backgroundContainer.withBackdrop {
+  background: var(--cf-bg-primary) !important;
+}
+
+/* Kill backdrop images for flat look */
+.backdropImage {
+  display: none !important;
+}
+
+/* Global shadow & text-shadow removal for flat aesthetic */
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* ==========================================================================
+   3. Typography
+   ========================================================================== */
+
+h1, h2, h3,
+.sectionTitle {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+  color: var(--cf-text-primary) !important;
+}
+
+.sectionTitle {
+  border: none !important;
+}
+
+a {
+  color: var(--cf-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--cf-accent-hover);
+}
+
+/* ==========================================================================
+   4. Header / Navigation
+   ========================================================================== */
+
+.skinHeader,
+.skinHeader-withBackground {
+  background: var(--cf-bg-secondary) !important;
+  border-bottom: 1px solid var(--cf-bg-tertiary) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.headerTabs {
+  background: transparent !important;
+}
+
+.emby-tab-button {
+  background: transparent !important;
+  color: var(--cf-text-secondary) !important;
+  border-bottom: 2px solid transparent !important;
+  padding: var(--cf-spacing-sm) var(--cf-spacing) !important;
+  min-height: 44px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.emby-tab-button:hover {
+  color: var(--cf-text-primary) !important;
+}
+
+.emby-tab-button-active,
+.emby-tab-button.show-focus {
+  color: var(--cf-accent) !important;
+  border-bottom-color: var(--cf-accent) !important;
+}
+
+/* Tab underline indicator */
+.emby-tabs-slider {
+  background: var(--cf-accent) !important;
+}
+
+.headerButton {
+  color: var(--cf-text-secondary) !important;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.headerButton:hover {
+  color: var(--cf-text-primary) !important;
+}
+
+/* ==========================================================================
+   5. Sidebar / Main Drawer
+   ========================================================================== */
+
+.mainDrawer,
+.mainDrawer-scrollContainer {
+  background: var(--cf-bg-secondary) !important;
+}
+
+.navMenuOption {
+  border-radius: var(--cf-radius-sm) !important;
+  margin: 2px var(--cf-spacing-sm) !important;
+  padding: var(--cf-spacing-sm) var(--cf-spacing) !important;
+  transition: background 0.15s ease;
+}
+
+.navMenuOption:hover {
+  background: var(--cf-bg-tertiary) !important;
+}
+
+.navMenuOption-selected {
+  background: var(--cf-bg-tertiary) !important;
+  color: var(--cf-accent) !important;
+}
+
+.navMenuOption-selected .navMenuOptionIcon {
+  color: var(--cf-accent) !important;
+}
+
+/* ==========================================================================
+   6. Cards
+   ========================================================================== */
+
+.cardBox {
+  background: var(--cf-bg-secondary) !important;
+  border-radius: var(--cf-radius) !important;
+  overflow: hidden;
+  border: none !important;
+  margin: var(--cf-spacing-sm);
+  transition: background 0.2s ease;
+}
+
+.cardBox:hover {
+  background: var(--cf-bg-tertiary) !important;
+}
+
+.cardImage {
+  border-radius: 0 !important;
+}
+
+.cardPadder {
+  background: var(--cf-bg-tertiary) !important;
+}
+
+.cardText {
+  color: var(--cf-text-primary) !important;
+  padding: var(--cf-spacing-sm) !important;
+  font-size: 0.9rem;
+}
+
+.cardText:not(:first-child) {
+  color: var(--cf-text-secondary) !important;
+  font-size: 0.8rem;
+  padding-top: 0 !important;
+}
+
+.cardOverlayContainer {
+  background: rgba(0, 0, 0, 0.5) !important;
+  background-image: none !important;
+}
+
+/* ==========================================================================
+   7. Indicators & Badges
+   ========================================================================== */
+
+.playedIndicator,
+.countIndicator {
+  background: var(--cf-accent) !important;
+  color: var(--cf-accent-text) !important;
+  border-radius: var(--cf-radius-sm) !important;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.indicator {
+  background: var(--cf-accent) !important;
+}
+
+/* ==========================================================================
+   8. Now Playing Bar
+   ========================================================================== */
+
+.nowPlayingBar {
+  background: var(--cf-bg-secondary) !important;
+  border-top: 1px solid var(--cf-bg-tertiary) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.nowPlayingBarTop {
+  background: transparent !important;
+}
+
+/* Progress bar */
+.nowPlayingBarPositionContainer .mdl-slider-background-lower {
+  background: var(--cf-accent) !important;
+}
+
+.nowPlayingBarPositionContainer .mdl-slider-background-upper {
+  background: var(--cf-bg-tertiary) !important;
+}
+
+.nowPlayingBarCenter .togglePlayerButton,
+.nowPlayingBarCenter .btnPause,
+.nowPlayingBarCenter .btnPlay {
+  color: var(--cf-text-primary) !important;
+}
+
+.nowPlayingBarRight button {
+  color: var(--cf-text-secondary) !important;
+}
+
+.nowPlayingBarInfoContainer .nowPlayingBarText {
+  color: var(--cf-text-primary) !important;
+}
+
+.nowPlayingBarInfoContainer .nowPlayingBarSecondaryText {
+  color: var(--cf-text-secondary) !important;
+}
+
+/* ==========================================================================
+   9. Detail / Item Pages
+   ========================================================================== */
+
+.detailPageContent {
+  padding: var(--cf-spacing-lg) !important;
+}
+
+.detailPagePrimaryContainer {
+  background: transparent !important;
+}
+
+.infoText,
+.mediaInfoItem {
+  color: var(--cf-text-secondary) !important;
+}
+
+.overview-text {
+  color: var(--cf-text-secondary) !important;
+  line-height: 1.6;
+}
+
+.itemName {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+}
+
+/* Action buttons */
+.button-flat,
+.emby-button,
+.detailButton {
+  border-radius: var(--cf-radius-sm) !important;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.button-submit,
+.btnResume,
+.detailButton-primary {
+  background: var(--cf-accent) !important;
+  color: var(--cf-accent-text) !important;
+}
+
+.button-submit:hover,
+.btnResume:hover,
+.detailButton-primary:hover {
+  background: var(--cf-accent-hover) !important;
+}
+
+/* ==========================================================================
+   10. Login Page
+   ========================================================================== */
+
+#loginPage {
+  background: var(--cf-bg-primary) !important;
+}
+
+#loginPage .padded-left.padded-right {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.manualLoginForm {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+#loginPage .inputContainer input,
+.manualLoginForm input[type="text"],
+.manualLoginForm input[type="password"] {
+  background: var(--cf-bg-tertiary) !important;
+  border: 1px solid var(--cf-bg-tertiary) !important;
+  border-radius: var(--cf-radius-sm) !important;
+  color: var(--cf-text-primary) !important;
+  padding: 12px var(--cf-spacing) !important;
+  font-size: 16px !important;
+  transition: border-color 0.2s ease;
+}
+
+#loginPage .inputContainer input:focus,
+.manualLoginForm input:focus {
+  border-color: var(--cf-accent) !important;
+  outline: none !important;
+}
+
+#loginPage .button-submit {
+  width: 100%;
+  padding: 14px !important;
+  font-size: 1rem !important;
+  font-weight: 600;
+  margin-top: var(--cf-spacing) !important;
+}
+
+/* User select cards on login */
+.loginDisclaimerContainer {
+  color: var(--cf-text-tertiary) !important;
+}
+
+/* ==========================================================================
+   11. Dialogs & Modals
+   ========================================================================== */
+
+.dialog,
+.formDialogContent,
+.paperDialog {
+  background: var(--cf-bg-secondary) !important;
+  border-radius: var(--cf-radius) !important;
+}
+
+.dialogContainer {
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+
+.formDialogHeader {
+  background: transparent !important;
+  border-bottom: 1px solid var(--cf-bg-tertiary) !important;
+}
+
+.formDialogFooter {
+  background: transparent !important;
+  border-top: 1px solid var(--cf-bg-tertiary) !important;
+}
+
+/* ==========================================================================
+   12. Scrollbars
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cf-bg-tertiary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cf-text-tertiary);
+}
+
+/* ==========================================================================
+   13. Inputs & Form Elements
+   ========================================================================== */
+
+.emby-input,
+.emby-textarea,
+.emby-select {
+  background: var(--cf-bg-tertiary) !important;
+  border: 1px solid var(--cf-bg-tertiary) !important;
+  border-radius: var(--cf-radius-sm) !important;
+  color: var(--cf-text-primary) !important;
+  padding: 10px var(--cf-spacing) !important;
+}
+
+.emby-input:focus,
+.emby-textarea:focus,
+.emby-select:focus {
+  border-color: var(--cf-accent) !important;
+}
+
+.inputLabel,
+.fieldDescription {
+  color: var(--cf-text-secondary) !important;
+}
+
+.emby-checkbox + span {
+  color: var(--cf-text-primary) !important;
+}
+
+/* Toggle switches */
+.emby-checkbox:checked + span .checkboxOutline {
+  border-color: var(--cf-accent) !important;
+  background: var(--cf-accent) !important;
+}
+
+/* ==========================================================================
+   14. Responsive — Tablet (768px – 1024px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .emby-tab-button {
+    min-height: 44px;
+    padding: 10px 14px !important;
+  }
+
+  .headerButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .detailPageContent {
+    padding: var(--cf-spacing) !important;
+  }
+
+  .cardBox {
+    margin: 6px;
+  }
+}
+
+/* ==========================================================================
+   15. Responsive — Mobile (< 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --cf-radius: 10px;
+    --cf-spacing: 12px;
+    --cf-spacing-lg: 16px;
+  }
+
+  body {
+    font-size: 16px !important;
+  }
+
+  /* Stack detail pages vertically */
+  .detailPageContent {
+    padding: var(--cf-spacing) !important;
+  }
+
+  .detailImageContainer {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Compact now playing */
+  .nowPlayingBar {
+    padding: var(--cf-spacing-sm) !important;
+  }
+
+  .nowPlayingBarInfoContainer .nowPlayingImage {
+    height: 40px !important;
+    width: 40px !important;
+  }
+
+  /* Tabs: horizontal scroll */
+  .headerTabs {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .emby-tab-button {
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 8px 12px !important;
+  }
+
+  /* Touch targets */
+  .headerButton,
+  .navMenuOption,
+  .listItem {
+    min-height: 44px;
+  }
+
+  /* Login form full width */
+  #loginPage .padded-left.padded-right,
+  .manualLoginForm {
+    max-width: 100%;
+    padding: var(--cf-spacing) !important;
+  }
+
+  /* Card spacing */
+  .cardBox {
+    margin: 4px;
+    border-radius: var(--cf-radius) !important;
+  }
+}
+
+/* ==========================================================================
+   16. UI Clutter Removal
+   ========================================================================== */
+
+/* Hide external link badges */
+.itemExternalLinks {
+  display: none !important;
+}
+
+/* Clean section separators */
+.verticalSection > .sectionTitleContainer::after {
+  display: none !important;
+}
+
+/* Simplify media info separators */
+.mediaInfoItem:not(:first-child)::before {
+  margin: 0 6px;
+}
+
+/* Remove decorative borders */
+.verticalSection {
+  border: none !important;
+}
+
+/* Clean footer area in sidebar */
+.mainDrawer .adminMenuOptions {
+  border-top: 1px solid var(--cf-bg-tertiary) !important;
+}
